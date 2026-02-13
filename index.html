@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rawda 💌</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    max-width: 400px;
+    position: relative;
+}
+
+h1 {
+    color: #ff1493;
+}
+
+p {
+    color: #444;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff1493;
+    color: white;
+}
+
+.no {
+    background: #eee;
+    color: #ff1493;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>Rawda 😌💖</h1>
+    <p>Important Question Incoming...</p>
+    <h2>Will you be my Valentine? 🌹</h2>
+
+    <button class="yes" onclick="yesClicked()">YESSS 💕</button>
+    <button class="no" id="noBtn">No 🙄</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+let attempts = 0;
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton() {
+    attempts++;
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if (attempts === 3) {
+        alert("Rawda… why are you even trying to press No?? 🤨");
+    }
+    if (attempts === 6) {
+        alert("This button does not support negativity 🚫😂");
+    }
+    if (attempts === 9) {
+        alert("Okay okay… just press YES already 😌💕");
+    }
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff1493,#ff69b4);color:white;text-align:center;padding:20px;">
+            <h1>LET'S GOOOOO 💕😭</h1>
+            <h2>You just made me the happiest guy alive 🥰</h2>
+            <p>Rawda, you're officially my Valentine 💖</p>
+            <p>I promise snacks, laughs, and unlimited love 😌</p>
+        </div>
+    `;
+
+    for (let i = 0; i < 50; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "-20px";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
